@@ -1,0 +1,96 @@
+[build]
+  command = "npm run build"
+  publish  = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# @netlify/plugin-nextjs wraps Next.js Route Handlers (/api/*) as Netlify
+# serverless functions and handles SSR/ISR. Required for this app — the
+# /api/checkout and /api/webhooks/payment routes will not work without it.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# ── Scheduled functions ────────────────────────────────────────────────────────
+# Daily SBLC billing + pre-charge notices. Runs 09:05 UTC. Dry-run by default
+# (SBLC_REAL_CHARGES unset) until the NMI vault method and transactional
+# sender are confirmed. Logs every due charge and notice decision.
+[[schedules]]
+  description = "Sovereign Body Lube Club daily billing + notices"
+  frequency = "daily"
+  schedule = "5 9 * * *"
+  function = "sblc-billing"
+
+# ── Environment Variables ──────────────────────────────────────────────────────
+# Set these in the Netlify dashboard → Site → Environment Variables.
+# They are NOT read from .env.local in production — Netlify injects them at build
+# time and into the serverless function runtime.
+#
+# Required before first deploy:
+#   NEXT_PUBLIC_SITE_URL     https://yourdomain.com      ← baked into CSP at build
+#
+# Required once PaymentCloud approves your account:
+#   NMI_SECURITY_KEY         from NMI merchant portal → Settings → Security Keys
+#   NMI_WEBHOOK_SECRET       set here + register in NMI portal → Notification URL
+#   NMI_GATEWAY_URL          https://secure.networkmerchants.com/api/v2/three-step
+#   NMI_DIRECT_POST_URL      https://secure.networkmerchants.com/api/transact.php
+#
+# SBLC recurring charges (storefront-managed, NMI as rail):
+#   SBLC_REAL_CHARGES       set 'true' only after the vault method is confirmed
+#   SBLC_NOTICE_SENDER      transactional sender for pre-charge emails (TBD)
+#
+# IMPORTANT: After setting NEXT_PUBLIC_SITE_URL, trigger a fresh deploy so the
+# Content-Security-Policy in next.config.ts is rebuilt with the real domain.
+
+# ── Retired storefront routes — permanent Gone (410) ───────────────────────────
+# These MUST live here rather than in public/_redirects. Rules in _redirects are
+# shadowed by content the site actually serves, and /shop/<slug> is served by the
+# dynamic [category] route for every slug — including ones that do not exist —
+# which returned HTTP 200 and swallowed the rules. `force = true` is Netlify's
+# documented override for exactly this case: it applies the rule even when
+# matching content exists.
+#
+# Order matters: the more specific /shop/blue-dark-anal/* rule sits above the
+# bare /shop/blue-dark-anal rule, and both sit above anything broader.
+
+# /shop/blue-dark-anal was split into the public routes /shop/loop (the in-house
+# and partner lube line) and /shop/anal-sex (everything else). It survives as an
+# internal catalog category only; the retired URL is permanently gone.
+[[redirects]]
+  from = "/shop/blue-dark-anal/*"
+  to = "/"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/shop/blue-dark-anal"
+  to = "/"
+  status = 410
+  force = true
+
+# These four were hard-coded footer targets that never existed in
+# STOREFRONT_ROUTES. Closed permanently rather than redirected — there is no
+# one-to-one replacement route. The footer now derives from the route registry.
+[[redirects]]
+  from = "/shop/slings-anchors"
+  to = "/"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/shop/technical-toys"
+  to = "/"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/shop/lubes"
+  to = "/"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/shop/metabolic"
+  to = "/"
+  status = 410
+  force = true
