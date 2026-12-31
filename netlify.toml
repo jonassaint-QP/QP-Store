@@ -1,8 +1,8 @@
-# The store is closed. queerpathways.com serves only the static page in coming-soon/.
+# The store is closed. queerpathways.com serves only the static coaching page in site/.
 # To bring the store back, replace this file with netlify.store.toml.
 [build]
-  command   = "echo 'Store closed: serving coming-soon/'"
-  publish   = "coming-soon"
+  command   = "echo 'Store closed: serving site/'"
+  publish   = "site"
 
 [build.environment]
   NODE_VERSION = "20"
@@ -11,7 +11,7 @@
 
 # Empty on purpose, so checkout and the daily billing job don't deploy.
 [functions]
-  directory = "coming-soon-functions"
+  directory = "site-functions"
 
 [[headers]]
   for = "/*"
