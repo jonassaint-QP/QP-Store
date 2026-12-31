@@ -1,0 +1,19 @@
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html{scroll-behavior:smooth}
+body{margin:0;background:#020501}
+img{max-width:100%}
+a{color:#D3B127}
+a:hover{color:#F0D66A}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #CCDEE0;outline-offset:4px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+.who{background:#153009;color:#fff}
+.who[aria-pressed=true]{background:#D3B127;color:#020501}
+[data-panel][hidden]{display:none}
+[data-panel]+[data-panel]:not([hidden]){margin-top:20px!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:860px){
+.boat{top:auto!important;height:330px!important}
+.hero{min-height:0!important;padding-top:56px!important;padding-bottom:350px!important}
+}
