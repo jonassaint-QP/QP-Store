@@ -73,3 +73,4 @@ footer{display:grid;grid-template-columns:1fr 1.4fr;gap:10px 48px;padding-block:
 .me>img{justify-self:start}nav{gap:0 18px}.panel{padding:24px 22px}}
 @media(max-width:420px){.facts,.steps{grid-template-columns:1fr}.btn{width:100%;text-align:center}.small{width:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ask{margin-top:28px}.ask a,footer a{overflow-wrap:anywhere}
